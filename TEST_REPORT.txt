@@ -1,0 +1,64 @@
+HSBD PROJECT - VERIFICATION REPORT
+==================================
+
+Source build
+------------
+GCC strict build: PASS
+  gcc -std=c99 -Wall -Wextra -Wpedantic -Werror
+  main.c Member1/member1.c Member2/member2.c Member3/member3.c -lm
+
+Clang strict build: PASS
+  clang -std=c99 -Wall -Wextra -Wpedantic -Werror
+  main.c Member1/member1.c Member2/member2.c Member3/member3.c -lm
+
+Automated acceptance tests
+--------------------------
+60/60 scripted flows PASS.
+Coverage includes admin CRUD/settings/reports, patient registration/login,
+booking and nested Back navigation (including donor and location pickers), doctor consultation/referral, hospital
+staff updates/referral, donor and blood-bank operations, emergency search,
+hospital finder, blood search, AI-only model selection, cancellation paths,
+and locality regression tests for Chattogram and Rajshahi.
+
+Database counts in the included active demo data
+------------------------------------------------
+Hospitals: 20
+Doctors: 20
+Blood donors: 20
+Blood banks: 20
+Patients: 20
+All demo records are fictional/sample data.
+
+Password hashing
+----------------
+Admin, hospital, doctor, blood-bank passwords and patient PINs are stored as
+32-character MD5 hashes. MD5 is included only for the course-project requirement;
+it is not suitable for production authentication.
+MD5 known-answer check: MD5("abc") = 900150983cd24fb0d6963f7d28e17f72 (PASS).
+
+AI Health Guidelines
+--------------------
+The AI menu is AI-only and offers two separate local choices: Llama 3 and
+TinyLlama. No built-in/rule-based health-guidance fallback is included. Each
+model is discovered from AI_Llama3 or AI_TinyLlama and a .gguf file in that
+folder's models subfolder. Model executables and GGUF files are not bundled.
+The Windows llama.cpp process integration was code-reviewed but not run against
+an actual Windows runtime/model in this environment. Native Windows Code::Blocks
+F9 and real model inference therefore remain to be verified on the user's PC.
+
+Navigation and screen clearing
+------------------------------
+Nested menu Back paths tested include booking doctor list -> specialization,
+booking slot -> doctor list, referral specialization -> facility, hospital
+finder location -> specialization, emergency location -> emergency type, and
+blood district -> blood group. CLS is called at the main menu and the module's
+menu/submenu screens. At fields where zero is a valid data value, the value is
+kept as data or a separate back sentinel is documented; do not treat valid data
+zero as a delete command.
+
+Platform limitation
+-------------------
+Build and automated tests were run in the Linux environment. Windows Code::Blocks
+and MinGW runtime execution were not available here. The Windows-specific AI
+process launch must be verified after the user adds both runtime folders and
+model files as described in README_Bangla.txt.
